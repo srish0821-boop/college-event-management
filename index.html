@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Event Management</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#f4f4f4;
+}
+
+header{
+background:#0077cc;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.container{
+width:80%;
+max-width:900px;
+margin:20px auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+margin-bottom:15px;
+color:#0077cc;
+}
+
+input, select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+background:#0077cc;
+color:white;
+padding:12px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+width:100%;
+margin-top:10px;
+}
+
+button:hover{
+background:#005fa3;
+}
+
+.hidden{
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ST. JOSEPH COLLEGE OF ENGINEERING <br> College Event Management System</h1>
+<p>Register for College Events Easily</p>
+</header>
+
+<!-- LOGIN FORM -->
+<div class="container">
+<h2>Student Login</h2>
+
+<input type="text" id="studentName" placeholder="Student Name">
+
+<input type="text" id="studentID" placeholder="Student ID">
+
+<input type="email" id="studentEmail" placeholder="Student Email">
+
+<input type="text" id="department" placeholder="Department">
+
+<button onclick="showEvents()">Login</button>
+</div>
+
+<!-- EVENT SELECTION -->
+<div class="container hidden" id="eventSection">
+<h2>Select Event</h2>
+
+<select id="event">
+<option value="">Choose Event</option>
+<option>Culturals</option>
+<option>Symposium</option>
+<option>Farewell</option>
+<option>Sports Day</option>
+<option>Industrial Visit</option>
+</select>
+
+<button onclick="showRegistration()">Proceed to Registration</button>
+</div>
+
+<!-- REGISTRATION FORM -->
+<div class="container hidden" id="registrationSection">
+<h2>Event Registration</h2>
+
+<input type="text" placeholder="Full Name">
+
+<input type="number" placeholder="Age">
+
+<input type="number" placeholder="Registration Number">
+
+<select>
+<option>Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<select>
+<option>Participate As</option>
+<option>Participant</option>
+<option>Volunteer</option>
+<option>Coordinator</option>
+</select>
+
+<input type="tel" placeholder="Phone Number">
+
+<input type="email" placeholder="Email">
+
+<input type="number" placeholder="Registration Amount">
+
+<select>
+<option>Team or Single</option>
+<option>Single</option>
+<option>Team</option>
+</select>
+
+<input type="text" placeholder="Team Name (If Team Event)">
+
+<textarea
+placeholder="Additional Details"
+style="width:100%;height:100px;padding:10px;margin-top:10px;border:1px solid #ccc;border-radius:5px;">
+</textarea>
+
+<button onclick="submitForm()">Submit Registration</button>
+</div>
+
+<script>
+
+function showEvents(){
+
+let name=document.getElementById("studentName").value;
+let id=document.getElementById("studentID").value;
+let email=document.getElementById("studentEmail").value;
+let dept=document.getElementById("department").value;
+
+if(name=="" || id=="" || email=="" || dept==""){
+alert("Please fill all login details");
+return;
+}
+
+document.getElementById("eventSection").classList.remove("hidden");
+}
+
+function showRegistration(){
+
+let event=document.getElementById("event").value;
+
+if(event==""){
+alert("Please select an event");
+return;
+}
+
+document.getElementById("registrationSection").classList.remove("hidden");
+}
+
+function submitForm(){
+alert("Registration Submitted Successfully!");
+}
+
+</script>
+
+</body>
+</html>
